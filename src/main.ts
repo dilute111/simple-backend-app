@@ -1,15 +1,19 @@
-import express from "express";
+import {app} from "./app.js";
+import {checkDatabase} from "./db.js";
 
-const app = express();
-const port = 3000;
+async function startApp() {
+    const port = 3000;
 
-app.use(express.json());
+    try {
+        await checkDatabase();
+        console.log("database connected");
+        app.listen(port, () => {
+            console.log(`http://localhost:${port}`);
+        });
+    } catch (error: unknown) {
+        console.error("database connection failed");
+        console.error(error);
+    }
+}
 
-app.post("/", (_req, res) => {
-  console.log(_req.body)
-  res.status(200).json("Сервер работает123");
-});
-
-app.listen(port, () => {
-  console.log(`http://localhost:${port}`);
-});
+startApp();
