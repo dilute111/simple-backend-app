@@ -1,10 +1,11 @@
 import {app} from "./app.js";
-import {checkDatabase} from "./db.js";
+import {checkDatabase, getOrigin} from "./db.js";
 
 async function startApp() {
     const port = 3000;
 
     try {
+        getOrigin();
         await checkDatabase();
         console.log("database connected");
         app.listen(port, () => {
