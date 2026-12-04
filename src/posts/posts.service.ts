@@ -1,14 +1,14 @@
-import { getPrisma } from "../db.js";
+import { prisma } from "../db.js";
 import type { CreatePostInput } from "./create-post.js";
 
 export function listPosts() {
-  return getPrisma().post.findMany({
+  return prisma.post.findMany({
     orderBy: { id: "asc" },
   });
 }
 
 export function createPost(input: CreatePostInput) {
-  return getPrisma().post.create({
+  return prisma.post.create({
     data: input,
   });
 }

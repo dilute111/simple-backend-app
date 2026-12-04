@@ -1,12 +1,11 @@
 import {app} from "./app.js";
-import {checkDatabase, getOrigin} from "./db.js";
+import {prisma} from "./db.js";
 
 async function startApp() {
     const port = 3000;
 
     try {
-        getOrigin();
-        await checkDatabase();
+        await prisma.$connect()
         console.log("database connected");
         app.listen(port, () => {
             console.log(`http://localhost:${port}`);
