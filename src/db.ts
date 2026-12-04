@@ -15,7 +15,7 @@ export function getOrigin() {
 
 let prisma: PrismaClient | undefined;
 
-function getPrisma() {
+export function getPrisma() {
   if (prisma) {
     return prisma;
   }
