@@ -1,10 +1,11 @@
 import { Router } from "express";
+import { withPostBody, withPostId, withPostUpdate } from "./posts.middleware.js";
 import { postsController } from "./posts.controller.js";
 
 export const postsRouter = Router();
 
 postsRouter.get("/", postsController.list);
-postsRouter.get("/:id", postsController.getOne);
-postsRouter.post("/", postsController.create);
-postsRouter.put("/:id", postsController.update);
-postsRouter.delete("/:id", postsController.remove);
+postsRouter.get("/:id", withPostId(postsController.getOne));
+postsRouter.post("/", withPostBody(postsController.create));
+postsRouter.put("/:id", withPostUpdate(postsController.update));
+postsRouter.delete("/:id", withPostId(postsController.remove));

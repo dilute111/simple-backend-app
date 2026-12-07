@@ -1,5 +1,5 @@
 import type { Request, Response } from "express";
-import { readCreatePost } from "./create-post.js";
+import type { CreatePostInput } from "./posts.schema.js";
 import {
   createPost,
   deletePost,
@@ -10,14 +10,6 @@ import {
 
 type PostIdRoute = Request<{ id: string }>;
 
-function readPostId(value: string): number | null {
-  if (!/^[1-9]\d*$/.test(value)) {
-    return null;
-  }
-
-  return Number(value);
-}
-
 export const postsController = {
 
   async list(_req: Request, res: Response) {
@@ -25,14 +17,7 @@ export const postsController = {
     res.json(posts);
   },
 
-  async getOne(req: PostIdRoute, res: Response) {
-    const id = readPostId(req.params.id);
-
-    if (id === null) {
-      res.status(400).json({ error: "Нужен числовой id" });
-      return;
-    }
-
+  async getOne(id: number, _req: PostIdRoute, res: Response) {
     const post = await findPost(id);
 
     if (!post) {
@@ -43,37 +28,17 @@ export const postsController = {
     res.status(200).json(post);
   },
 
-  async create(req: Request, res: Response) {
-    const input = readCreatePost(req.body);
-
-    if (!input) {
-      res.status(400).json({
-        error: "Нужны author, title, content и picture",
-      });
-      return;
-    }
-
+  async create(input: CreatePostInput, _req: Request, res: Response) {
     const post = await createPost(input);
     res.status(201).json(post);
   },
 
-  async update(req: PostIdRoute, res: Response) {
-    const id = readPostId(req.params.id);
-
-    if (id === null) {
-      res.status(400).json({ error: "Нужен числовой id" });
-      return;
-    }
-
-    const input = readCreatePost(req.body);
-
-    if (!input) {
-      res.status(400).json({
-        error: "Нужны author, title, content и picture",
-      });
-      return;
-    }
-
+  async update(
+    input: CreatePostInput,
+    id: number,
+    _req: PostIdRoute,
+    res: Response,
+  ) {
     const existing = await findPost(id);
 
     if (!existing) {
@@ -85,14 +50,7 @@ export const postsController = {
     res.status(200).json(post);
   },
 
-  async remove(req: PostIdRoute, res: Response) {
-    const id = readPostId(req.params.id);
-
-    if (id === null) {
-      res.status(400).json({ error: "Нужен числовой id" });
-      return;
-    }
-
+  async remove(id: number, _req: PostIdRoute, res: Response) {
     const existing = await findPost(id);
 
     if (!existing) {

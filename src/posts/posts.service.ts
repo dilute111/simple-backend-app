@@ -1,5 +1,5 @@
 import { prisma } from "../db.js";
-import type { CreatePostInput } from "./create-post.js";
+import type { CreatePostInput } from "./posts.schema.js";
 
 export function listPosts() {
   return prisma.post.findMany({

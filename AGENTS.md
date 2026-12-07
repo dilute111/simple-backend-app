@@ -28,9 +28,10 @@
 ## Слои
 
 - `src/app.ts` только подключает модули к адресам. Сами маршруты там не пишутся
-- `src/posts/posts.routes.ts` — список адресов модуля. Только метод, путь и функция контроллера
-- `src/posts/posts.controller.ts` — контроллер. Принимает запрос, вызывает проверку и сервис, ставит HTTP-статус. Здесь же `readPostId`
-- `src/posts/create-post.ts` — проверка тела `POST /posts` и `PUT /posts/:id`. Тип `CreatePostInput` живёт здесь, не в `src/types`
+- `src/posts/posts.routes.ts` — список адресов. `GET /:id` и `DELETE` идут через `withPostId`, `POST` через `withPostBody`, `PUT` через `withPostUpdate`. Вложенных вызовов нет
+- `src/posts/posts.schema.ts` — схемы тела и номера. Тип `CreatePostInput` выводится из схемы тела, не из `src/types`
+- `src/posts/posts.middleware.ts` — `withPostBody` проверяет только тело, `withPostId` только номер. `withPostUpdate` для замены сам проверяет тело и следом номер
+- `src/posts/posts.controller.ts` — контроллер. Номер и тело приходят уже проверенными. Здесь остаётся поиск и ответ `404`
 - `src/posts/posts.service.ts` — чтение и запись постов
 - `src/types/post.ts` — форма уже сохранённого поста
 - Общие адреса `/` и `/db` лежат в `src/routes`. У них нет своей проверки и сервиса
@@ -48,7 +49,7 @@
 
 ## Ответы
 
-- Плохое тело: `400`, текст «Нужны author, title, content и picture»
+- Плохое тело: `400`, текст «Нужны author, title, content и picture». У `PUT` эта проверка срабатывает раньше проверки номера
 - Номер в адресе не проходит `/^[1-9]\d*$/`: `400`, текст «Нужен числовой id»
 - Поста нет: сначала `findPost`, потом `404` «Пост не найден»
 - Прочий сбой базы ловит Express 5 и отвечает `500`. Отдельный обработчик ошибок в `app.ts` не подключать, пока об этом не попросили
