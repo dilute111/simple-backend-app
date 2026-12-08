@@ -9,3 +9,5 @@ postsRouter.get("/:id", withPostId(postsController.getOne));
 postsRouter.post("/", withPostBody(postsController.create));
 postsRouter.put("/:id", withPostUpdate(postsController.update));
 postsRouter.delete("/:id", withPostId(postsController.remove));
+postsRouter.post("/:id/like", withPostId(postsController.like));
+postsRouter.delete("/:id/like", withPostId(postsController.unlike));

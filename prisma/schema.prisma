@@ -13,4 +13,5 @@ model Post {
   title   String
   content String
   picture String
+  likes   Int    @default(0)
 }

@@ -4,4 +4,5 @@ export type Post = {
   title: string;
   content: string;
   picture: string;
+  likes: number;
 };

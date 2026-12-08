@@ -31,3 +31,19 @@ export function deletePost(id: number) {
     where: { id },
   });
 }
+
+export function likePost(id: number) {
+  return prisma.post.update({
+    where: { id },
+    data: { likes: { increment: 1 } },
+  });
+}
+
+export async function unlikePost(id: number) {
+  await prisma.post.updateMany({
+    where: { id, likes: { gt: 0 } },
+    data: { likes: { decrement: 1 } },
+  });
+
+  return findPost(id);
+}

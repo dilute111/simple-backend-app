@@ -21,14 +21,14 @@
 - Клиент создаётся один раз: `export const prisma` в `src/db.ts`
 - Другие файлы только импортируют `prisma` и не вызывают `new PrismaClient`
 - Старт вызывает `await prisma.$connect()` в `src/main.ts`
-- Таблица `Post`: `id`, `author`, `title`, `content`, `picture`
+- Таблица `Post`: `id`, `author`, `title`, `content`, `picture`, `likes`. У нового поста `likes` равен `0`
 - `id` выдаёт база сама. Число `id` в теле запроса не используется
 - `picture` — только имя файла, не содержимое картинки
 
 ## Слои
 
 - `src/app.ts` только подключает модули к адресам. Сами маршруты там не пишутся
-- `src/posts/posts.routes.ts` — список адресов. `GET /:id` и `DELETE` идут через `withPostId`, `POST` через `withPostBody`, `PUT` через `withPostUpdate`. Вложенных вызовов нет
+- `src/posts/posts.routes.ts` — список адресов. `GET /:id`, `DELETE`, `POST /:id/like` и `DELETE /:id/like` идут через `withPostId`. `POST` через `withPostBody`, `PUT` через `withPostUpdate`. Вложенных вызовов нет
 - `src/posts/posts.schema.ts` — схемы тела и номера. Тип `CreatePostInput` выводится из схемы тела, не из `src/types`
 - `src/posts/posts.middleware.ts` — `withPostBody` проверяет только тело, `withPostId` только номер. `withPostUpdate` для замены сам проверяет тело и следом номер
 - `src/posts/posts.controller.ts` — контроллер. Номер и тело приходят уже проверенными. Здесь остаётся поиск и ответ `404`
@@ -45,6 +45,8 @@
 - `POST /posts` — создать пост. Тело: `author`, `title`, `content`, `picture`. Ответ `201` и новый пост
 - `PUT /posts/:id` — заменить все четыре поля. Номер только из адреса. Ответ `200` и обновлённый пост
 - `DELETE /posts/:id` — удалить пост. Ответ `200` и удалённый пост
+- `POST /posts/:id/like` — прибавить один лайк. Ответ `200` и пост
+- `DELETE /posts/:id/like` — убавить один лайк, не ниже нуля. Ответ `200` и пост
 - `PATCH` нет
 
 ## Ответы

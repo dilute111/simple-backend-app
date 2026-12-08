@@ -4,7 +4,9 @@ import {
   createPost,
   deletePost,
   findPost,
+  likePost,
   listPosts,
+  unlikePost,
   updatePost,
 } from "./posts.service.js";
 
@@ -59,6 +61,29 @@ export const postsController = {
     }
 
     const post = await deletePost(id);
+    res.status(200).json(post);
+  },
+
+  async like(id: number, _req: PostIdRoute, res: Response) {
+    const existing = await findPost(id);
+
+    if (!existing) {
+      res.status(404).json({ error: "Пост не найден" });
+      return;
+    }
+
+    const post = await likePost(id);
+    res.status(200).json(post);
+  },
+
+  async unlike(id: number, _req: PostIdRoute, res: Response) {
+    const post = await unlikePost(id);
+
+    if (!post) {
+      res.status(404).json({ error: "Пост не найден" });
+      return;
+    }
+
     res.status(200).json(post);
   },
 };
