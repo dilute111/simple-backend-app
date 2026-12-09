@@ -6,6 +6,7 @@ import { postsRouter } from "./posts/posts.routes.js";
 export const app = express();
 
 app.use(express.json());
+app.use("/uploads", express.static("uploads"));
 app.use("/", homeRouter);
 app.use("/db", dbRouter);
 app.use("/posts", postsRouter);

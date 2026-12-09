@@ -1,5 +1,5 @@
 import type { Request, Response } from "express";
-import type { CreatePostInput } from "./posts.schema.js";
+import type { CreatePostBody, CreatePostInput } from "./posts.schema.js";
 import {
   createPost,
   deletePost,
@@ -30,8 +30,16 @@ export const postsController = {
     res.status(200).json(post);
   },
 
-  async create(input: CreatePostInput, _req: Request, res: Response) {
-    const post = await createPost(input);
+  async create(input: CreatePostBody, req: Request, res: Response) {
+    if (!req.file) {
+      res.status(400).json({ error: "Нужна картинка picture" });
+      return;
+    }
+
+    const post = await createPost({
+      ...input,
+      picture: req.file.filename,
+    });
     res.status(201).json(post);
   },
 

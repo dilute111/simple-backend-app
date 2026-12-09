@@ -2,13 +2,15 @@ import type { Request, Response } from "express";
 import {
   createPostSchema,
   postIdSchema,
+  updatePostSchema,
+  type CreatePostBody,
   type CreatePostInput,
 } from "./posts.schema.js";
 
 type PostIdRoute = Request<{ id: string }>;
 
 type CreateHandler = (
-  input: CreatePostInput,
+  input: CreatePostBody,
   req: Request,
   res: Response,
 ) => Promise<void> | void;
@@ -32,7 +34,7 @@ export function withPostBody(handler: CreateHandler) {
 
     if (!parsed.success) {
       res.status(400).json({
-        error: "Нужны author, title, content и picture",
+        error: "Нужны author, title и content",
       });
       return;
     }
@@ -56,7 +58,7 @@ export function withPostId(handler: IdHandler) {
 
 export function withPostUpdate(handler: UpdateHandler) {
   return async (req: PostIdRoute, res: Response) => {
-    const parsed = createPostSchema.safeParse(req.body);
+    const parsed = updatePostSchema.safeParse(req.body);
 
     if (!parsed.success) {
       res.status(400).json({
