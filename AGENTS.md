@@ -1,6 +1,6 @@
 # simple-backend-app
 
-Учебный API на Express и TypeScript. Позже тот же способ деления слоёв переносится в Nest.
+API для постов на Express и TypeScript. Практика Prisma. Позже тот же способ деления слоёв переносится в Nest.
 
 ## Стек
 
